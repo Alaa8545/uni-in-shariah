@@ -1,133 +1,192 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>World University of Islamic Sciences</title>
-<script src="https://cdn.tailwindcss.com"></script>
+<title>الجامعة العالمية للعلوم الشرعية | المعلمة نعمة بنت محمد</title>
+<link rel="icon" href="images/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://unpkg.com/lucide@latest"></script>
-<script>
-tailwind.config={theme:{extend:{colors:{emeraldDeep:'#064e3b',emeraldDark:'#022c22',goldWarm:'#d97706',goldLight:'#fef3c7',creamBg:'#fdfbf7'},fontFamily:{cairo:['Cairo','sans-serif'],amiri:['Amiri','serif']}}}};
-</script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-body{font-family:'Cairo',sans-serif;background:#fdfbf7;color:#1e293b}
-.font-amiri{font-family:'Amiri',serif}
-::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track{background:#f1f5f9}::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:3px}::-webkit-scrollbar-thumb:hover{background:#064e3b}
+:root{--em:#064e3b;--em-d:#022c22;--gold:#d4a017;--gold-l:#f3d77a;--cream:#fdfbf7;--ink:#1e293b;--mut:#64748b;--card:#fff;--line:#e8e2d3}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--cream);color:var(--ink);line-height:1.8}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1150px;margin:auto;padding:0 18px}
+
+header{background:linear-gradient(135deg,var(--em-d),var(--em));border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:20}
+.hbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:12px;cursor:pointer}
+.brand img{width:52px;height:52px;border-radius:50%;border:2px solid var(--gold);object-fit:cover}
+.brand h1{font-family:'Amiri',serif;color:var(--gold-l);font-size:1.15rem;line-height:1.3}
+.brand small{color:#a7f3d0;font-size:.72rem;display:block}
+nav{display:flex;gap:6px}
+nav a{color:#d1fae5;font-size:.85rem;font-weight:600;padding:6px 12px;border-radius:10px}
+nav a:hover{background:rgba(255,255,255,.12)}
+@media(max-width:640px){nav{display:none}.brand h1{font-size:1rem}}
+
+.hero{background:radial-gradient(circle at 20% 20%,#0b6b50 0,var(--em) 40%,var(--em-d) 100%);color:#fff;text-align:center;padding:48px 0 56px}
+.hero img.lg{width:150px;height:150px;border-radius:50%;margin:0 auto 18px;border:4px solid var(--gold);box-shadow:0 10px 35px rgba(0,0,0,.4);object-fit:cover}
+.hero h2{font-family:'Amiri',serif;font-size:clamp(1.6rem,5vw,2.6rem);color:var(--gold-l)}
+.hero p{max-width:720px;margin:12px auto 22px;color:#d1fae5;font-size:1rem}
+.btn{display:inline-block;background:var(--gold);color:var(--em-d);font-weight:800;padding:11px 26px;border-radius:14px;border:0;cursor:pointer;font-family:inherit;font-size:.95rem;transition:.2s}
+.btn:hover{background:var(--gold-l);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4);margin-inline-start:8px}
+
+section{padding:46px 0}
+.title{text-align:center;margin-bottom:28px}
+.title h3{font-family:'Amiri',serif;font-size:1.9rem;color:var(--em)}
+.title span{display:block;width:70px;height:3px;background:var(--gold);margin:8px auto 0;border-radius:3px}
+.title p{color:var(--mut);font-size:.9rem;margin-top:8px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px}
+.subj{display:block;border-radius:24px;overflow:hidden;box-shadow:0 8px 24px rgba(2,44,34,.28);transition:.3s;cursor:pointer;position:relative;background:#0b2a3a}
+.subj img{aspect-ratio:1/1;width:100%;object-fit:cover;transition:transform .5s}
+.subj:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(212,160,23,.45)}
+.subj:hover img{transform:scale(1.05)}
+.subj:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.subj .soon{position:absolute;bottom:12px;left:12px;background:rgba(2,44,34,.85);color:var(--gold-l);border:1px solid var(--gold);font-size:.72rem;font-weight:700;padding:2px 12px;border-radius:99px}
+.badge{display:inline-block;margin-top:8px;background:#ecfdf5;color:var(--em);font-size:.72rem;font-weight:700;padding:2px 12px;border-radius:99px}
+
+.about{background:#fff;border-block:1px solid var(--line)}
+.about-grid{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:860px){.about-grid{grid-template-columns:1fr 1fr}}
+.about-grid img{border-radius:20px;border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.08);width:100%}
+
+#subject-view{display:none}
+.crumb{display:flex;gap:8px;align-items:center;font-size:.88rem;color:var(--mut);margin-bottom:18px}
+.crumb a{color:var(--em);font-weight:700}
+.sv-head{display:grid;grid-template-columns:1fr;gap:20px;align-items:center;margin-bottom:26px}
+@media(min-width:760px){.sv-head{grid-template-columns:260px 1fr}}
+.sv-head img{border-radius:22px;border:2px solid var(--gold);width:100%;max-width:260px;margin:auto}
+.sv-head h2{font-family:'Amiri',serif;font-size:2rem;color:var(--em)}
+.lessons{display:grid;gap:12px}
+.lesson{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.lesson .n{width:38px;height:38px;border-radius:50%;background:var(--em);color:var(--gold-l);display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.lesson .t{flex:1;min-width:160px;font-weight:700;color:var(--em)}
+.lesson .media{flex-basis:100%}
+.lesson audio,.lesson video{width:100%;border-radius:12px;margin-top:6px}
+.lesson a.dl{background:#ecfdf5;color:var(--em);font-weight:700;font-size:.85rem;padding:6px 14px;border-radius:10px}
+.empty{text-align:center;background:#fff;border:2px dashed var(--gold);border-radius:20px;padding:40px 20px;color:var(--mut)}
+.empty b{display:block;color:var(--em);font-size:1.15rem;margin-bottom:6px}
+
+footer{background:var(--em-d);color:#a7f3d0;text-align:center;padding:22px 12px;font-size:.88rem;border-top:3px solid var(--gold)}
 </style>
 </head>
-<body class="min-h-screen flex flex-col">
-<header class="bg-emeraldDeep text-white shadow-lg sticky top-0 z-40 border-b-2 border-goldWarm">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-20 flex items-center justify-between gap-4">
-    <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('dashboard')">
-      <div class="w-12 h-12 rounded-xl bg-amber-500/20 border border-amber-400/50 flex items-center justify-center text-amber-300"><i data-lucide="book-open-check" class="w-7 h-7"></i></div>
-      <div><h1 class="font-amiri text-xl sm:text-2xl font-bold text-amber-300 leading-tight">World University of Islamic Sciences</h1><p class="text-xs text-emerald-200 hidden sm:block">Open Islamic Academic Learning Platform</p></div>
+<body>
+
+<header>
+  <div class="wrap hbar">
+    <div class="brand" onclick="goHome()">
+      <img src="images/logo.jpg" alt="شعار الجامعة العالمية للعلوم الشرعية">
+      <div><h1>الجامعة العالمية للعلوم الشرعية</h1><small>المنصة الرسمية للمعلمة نعمة بنت محمد</small></div>
     </div>
-    <nav class="hidden md:flex items-center gap-2 bg-emeraldDark/50 p-1.5 rounded-xl border border-emerald-700/50">
-      <button onclick="switchView('dashboard')" id="nav-dashboard" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold bg-amber-600 text-white shadow">Dashboard</button>
-      <button onclick="switchView('courses')" id="nav-courses" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold text-emerald-100 hover:bg-emerald-800">Courses</button>
-      <button onclick="switchView('player')" id="nav-player" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold text-emerald-100 hover:bg-emerald-800">Lecture Hall</button>
-      <button onclick="switchView('favorites')" id="nav-favorites" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold text-emerald-100 hover:bg-emerald-800">Favorites <span id="fav-count-badge" class="bg-amber-500 text-emeraldDark text-xs font-bold px-1.5 py-0.5 rounded-full">0</span></button>
+    <nav>
+      <a href="#home" onclick="goHome()">الرئيسية</a>
+      <a href="#subjects" onclick="goHome('subjects')">المواد</a>
+      <a href="#about" onclick="goHome('about')">عن المعلمة</a>
     </nav>
-    <button onclick="openAddModal()" class="bg-amber-500 hover:bg-amber-600 text-emeraldDark font-bold text-sm px-3.5 py-2.5 rounded-xl shadow flex items-center gap-1.5"><i data-lucide="plus-circle" class="w-4 h-4"></i><span class="hidden sm:inline">Add Course / Lesson</span></button>
-  </div>
-  <div class="flex md:hidden border-t border-emerald-800 bg-emeraldDark px-2 py-1.5 justify-around text-xs">
-    <button onclick="switchView('dashboard')" class="mobile-nav-btn py-1 px-2 text-amber-300 font-bold" data-view="dashboard">Home</button>
-    <button onclick="switchView('courses')" class="mobile-nav-btn py-1 px-2 text-emerald-200" data-view="courses">Courses</button>
-    <button onclick="switchView('player')" class="mobile-nav-btn py-1 px-2 text-emerald-200" data-view="player">Lectures</button>
-    <button onclick="switchView('favorites')" class="mobile-nav-btn py-1 px-2 text-emerald-200" data-view="favorites">Favorites</button>
   </div>
 </header>
-<main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
-<section id="view-dashboard" class="view-section space-y-8">
-  <div class="bg-gradient-to-l from-emeraldDeep via-emerald-800 to-emeraldDark rounded-2xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden border border-amber-500/30">
-    <div class="relative z-10 max-w-3xl space-y-3">
-      <span class="inline-flex items-center gap-1.5 bg-amber-500/20 text-amber-300 border border-amber-400/30 text-xs font-semibold px-3 py-1 rounded-full">First Semester · 1448 AH</span>
-      <h2 class="font-amiri text-2xl sm:text-4xl font-bold leading-relaxed">“Whoever travels a path seeking knowledge, Allah will make easy for him a path to Paradise.”</h2>
-      <p class="text-emerald-100 text-sm sm:text-base">Welcome to the World University of Islamic Sciences. Follow your courses, record your scholarly notes, and review your learning across the Islamic disciplines.</p>
-      <div class="pt-2 flex flex-wrap gap-3"><button onclick="switchView('courses')" class="bg-amber-500 hover:bg-amber-600 text-emeraldDark font-bold px-5 py-2.5 rounded-xl text-sm">Browse All Courses</button><button onclick="resumeLastLesson()" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold px-5 py-2.5 rounded-xl text-sm">▶ Continue Learning</button></div>
-    </div>
-    <i data-lucide="book-open" class="w-64 h-64 text-white/5 absolute -left-8 -bottom-10 pointer-events-none"></i>
-  </div>
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-    <div class="bg-white p-5 rounded-2xl border shadow-sm flex items-center gap-4"><div class="w-12 h-12 rounded-xl bg-emerald-100 text-emeraldDeep flex items-center justify-center"><i data-lucide="book-copy"></i></div><div><p class="text-xs text-slate-500">Total Courses</p><p id="stat-total-courses" class="text-2xl font-extrabold">0</p></div></div>
-    <div class="bg-white p-5 rounded-2xl border shadow-sm flex items-center gap-4"><div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center"><i data-lucide="video"></i></div><div><p class="text-xs text-slate-500">Available Lessons</p><p id="stat-total-lessons" class="text-2xl font-extrabold">0</p></div></div>
-    <div class="bg-white p-5 rounded-2xl border shadow-sm flex items-center gap-4"><div class="w-12 h-12 rounded-xl bg-teal-100 text-teal-800 flex items-center justify-center"><i data-lucide="check-circle-2"></i></div><div><p class="text-xs text-slate-500">Completed Lessons</p><p id="stat-completed-lessons" class="text-2xl font-extrabold">0</p></div></div>
-    <div class="bg-white p-5 rounded-2xl border shadow-sm flex items-center gap-4"><div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-800 flex items-center justify-center"><i data-lucide="award"></i></div><div><p class="text-xs text-slate-500">Overall Progress</p><p id="stat-progress-percent" class="text-2xl font-extrabold">0%</p></div></div>
-  </div>
-  <div><div class="flex items-center justify-between mb-4"><h3 class="text-xl font-bold text-emeraldDeep">Academic Departments</h3><button onclick="switchView('courses')" class="text-sm font-semibold text-amber-700">View All →</button></div><div id="departments-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div></div>
-  <div><h3 class="text-xl font-bold text-emeraldDeep mb-4">Featured Courses</h3><div id="dashboard-courses-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div></div>
-</section>
-<section id="view-courses" class="view-section hidden space-y-6">
-  <div class="bg-white p-6 rounded-2xl border shadow-sm space-y-4"><div class="flex flex-col md:flex-row md:items-center justify-between gap-4"><div><h2 class="text-2xl font-bold text-emeraldDeep">Courses & Islamic Studies</h2><p class="text-sm text-slate-500">Filter by department or search for a course or instructor.</p></div><input id="course-search-input" oninput="renderCoursesCatalog()" placeholder="Search courses or instructors..." class="w-full md:w-80 px-4 py-2.5 rounded-xl border text-sm"></div><div id="category-filters" class="flex flex-wrap gap-2 pt-2 border-t"></div></div>
-  <div id="catalog-courses-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-</section>
-<section id="view-player" class="view-section hidden">
-  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6"><div class="lg:col-span-2 space-y-5">
-    <div class="flex items-center justify-between bg-white px-4 py-3 rounded-xl border text-sm"><div class="flex items-center gap-2 text-slate-600"><button onclick="switchView('courses')" class="font-semibold">Courses</button> / <span id="player-course-title" class="font-bold text-emeraldDeep">Course Title</span></div><span id="player-department-badge" class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-lg">Department</span></div>
-    <div class="bg-emeraldDark rounded-2xl overflow-hidden shadow-lg"><div class="aspect-video bg-gradient-to-br from-emeraldDeep via-emeraldDark to-slate-900 p-6 sm:p-10 flex flex-col items-center justify-center text-center text-white">
-      <div class="w-16 h-16 rounded-full bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300 mb-4"><i data-lucide="mic" class="w-8 h-8"></i></div><span id="player-lesson-number" class="text-xs text-amber-300 font-bold mb-1">Lesson 1</span><h2 id="player-lesson-title" class="font-amiri text-2xl sm:text-3xl font-bold max-w-xl mb-3">Lesson Title</h2><p id="player-instructor-name" class="text-emerald-200 text-sm mb-6">Instructor</p>
-      <div class="w-full max-w-md bg-black/30 p-4 rounded-xl border border-white/10 space-y-3"><div class="flex justify-between text-xs text-emerald-200"><span id="player-current-time">00:00</span><span id="player-duration">00:00</span></div><div class="w-full bg-white/20 h-2 rounded-full overflow-hidden cursor-pointer" onclick="seekSim(event)"><div id="player-progress-bar" class="bg-amber-400 h-full w-0 transition-all"></div></div><div class="flex items-center justify-center gap-4"><button onclick="prevLesson()" class="p-2">⏮</button><button onclick="togglePlaySimulation()" id="play-pause-btn" class="w-11 h-11 rounded-full bg-amber-500 text-emeraldDark flex items-center justify-center">▶</button><button onclick="nextLesson()" class="p-2">⏭</button></div></div>
-    </div><div class="bg-white p-4 flex flex-wrap justify-between gap-3 border-t"><div class="flex flex-wrap gap-2"><button onclick="toggleCompleteCurrentLesson()" id="btn-mark-complete" class="px-4 py-2 rounded-xl text-sm font-bold bg-emerald-50 text-emeraldDeep border">Mark Complete</button><button onclick="toggleFavoriteCurrentLesson()" id="btn-toggle-fav" class="px-4 py-2 rounded-xl text-sm font-bold bg-amber-50 text-amber-800 border">☆ Save Favorite</button></div><button onclick="downloadLessonSummary()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100">Download Lesson Notes</button></div></div>
-    <div class="bg-white rounded-2xl border p-6 space-y-6 shadow-sm"><div><h3 class="text-lg font-bold text-emeraldDeep mb-2">Lecture Topics</h3><p id="player-lesson-summary" class="text-slate-600 text-sm leading-relaxed bg-creamBg p-4 rounded-xl border">Lesson overview and key topics.</p></div><div><div class="flex items-center justify-between mb-2"><h3 class="text-lg font-bold text-emeraldDeep">Student Notes</h3><span id="note-save-status" class="text-xs text-emerald-600">Saved locally</span></div><textarea id="student-lesson-notes" oninput="saveCurrentNote()" rows="4" placeholder="Write your notes, key points, questions, or reflections here..." class="w-full p-3.5 rounded-xl border text-sm"></textarea></div></div>
-  </div><aside class="bg-white rounded-2xl border shadow-sm overflow-hidden flex flex-col h-fit max-h-[820px]"><div class="p-4 bg-emeraldDeep text-white"><h3 class="font-bold flex justify-between">Course Playlist <span id="playlist-progress-text" class="text-xs bg-amber-500 text-emeraldDark px-2 py-0.5 rounded-full">0/0</span></h3><div class="bg-emeraldDark h-1.5 rounded-full mt-3"><div id="playlist-progress-bar" class="bg-amber-400 h-full w-0"></div></div></div><div id="course-playlist-items" class="divide-y overflow-y-auto"></div></aside></div>
-</section>
-<section id="view-favorites" class="view-section hidden space-y-6"><div class="bg-white p-6 rounded-2xl border shadow-sm"><h2 class="text-2xl font-bold text-emeraldDeep">Saved Favorites</h2><p class="text-sm text-slate-500">Quick access to lessons you bookmarked for revision.</p></div><div id="favorites-list-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div></section>
-</main>
-<footer class="bg-emeraldDark text-emerald-200 p-6 text-center text-sm border-t border-goldWarm">World University of Islamic Sciences · Knowledge, Guidance, and Excellence</footer>
 
-<!-- Add content modal -->
-<div id="add-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4"><div class="bg-white rounded-2xl p-6 w-full max-w-lg shadow-xl space-y-4 max-h-[90vh] overflow-y-auto"><div class="flex justify-between items-center"><h2 class="text-xl font-bold text-emeraldDeep">Add Course or Lesson</h2><button onclick="closeAddModal()" class="text-2xl">×</button></div>
-<form id="add-form" class="space-y-3"><label class="block text-sm font-semibold">Course title<input name="course" required class="mt-1 w-full border rounded-lg p-2" placeholder="e.g. Introduction to Fiqh"></label><label class="block text-sm font-semibold">Department<input name="department" required class="mt-1 w-full border rounded-lg p-2" placeholder="e.g. Fiqh"></label><label class="block text-sm font-semibold">Instructor<input name="instructor" class="mt-1 w-full border rounded-lg p-2" placeholder="Instructor name"></label><label class="block text-sm font-semibold">Lesson title<input name="lesson" required class="mt-1 w-full border rounded-lg p-2" placeholder="e.g. Lesson One"></label><label class="block text-sm font-semibold">Lesson summary<textarea name="summary" class="mt-1 w-full border rounded-lg p-2" rows="3" placeholder="Brief lesson overview"></textarea></label><label class="block text-sm font-semibold">Lesson URL (optional)<input name="url" class="mt-1 w-full border rounded-lg p-2" placeholder="Video or audio link"></label><button type="submit" class="w-full bg-amber-500 text-emeraldDark font-bold p-3 rounded-xl">Save Content</button></form></div></div>
+<main id="home-view">
+  <div class="hero" id="home">
+    <div class="wrap">
+      <img class="lg" src="images/logo.jpg" alt="الشعار">
+      <h2>المنصة الرسمية للمعلمة نعمة بنت محمد</h2>
+      <p>منصة لجمع وأرشفة جميع محاضرات ودروس المعلمة نعمة بنت محمد، التابعة للجامعة العالمية للعلوم الشرعية — عقدٌ من العطاء العلمي والتربوي المتواصل (منذ 1438هـ - 2017م).</p>
+      <a class="btn" href="#subjects">تصفّح المواد</a>
+      <a class="btn ghost" href="#about">نبذة عن المعلمة</a>
+    </div>
+  </div>
+
+  <section id="subjects">
+    <div class="wrap">
+      <div class="title"><h3>المواد العلمية</h3><span></span><p>اختر المادة للدخول إلى دروسها ومحاضراتها</p></div>
+      <div class="grid" id="subjects-grid"></div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <div class="title"><h3>عن المنصة والمعلمة</h3><span></span></div>
+      <div class="about-grid">
+        <img src="images/welcome.jpg" alt="عن المنصة" loading="lazy">
+        <img src="images/about.jpg" alt="نبذة عن المعلمة نعمة بنت محمد" loading="lazy">
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="subject-view">
+  <div class="wrap" style="padding-top:30px;padding-bottom:50px">
+    <div class="crumb"><a href="#" onclick="goHome();return false">الرئيسية</a> / <span id="sv-crumb"></span></div>
+    <div class="sv-head">
+      <img id="sv-img" src="" alt="">
+      <div><h2 id="sv-title"></h2><p id="sv-sub" style="color:var(--mut)"></p><span class="badge" id="sv-count"></span></div>
+    </div>
+    <div class="title" style="text-align:right"><h3 style="font-size:1.4rem">الدروس والمحاضرات</h3></div>
+    <div class="lessons" id="lessons"></div>
+  </div>
+</main>
+
+<footer>الجامعة العالمية للعلوم الشرعية · المنصة الرسمية للمعلمة نعمة بنت محمد · منذ 1438هـ</footer>
 
 <script>
-const STORAGE_KEY='wuis_content_v1';
-const SAMPLE=[
- {id:'course-aqeedah',title:'Foundations of Islamic Creed',department:'Aqeedah',instructor:'University Faculty',lessons:[{id:'aq-1',title:'Introduction to Islamic Creed',summary:'An introductory overview of core beliefs and the foundations of Islamic creed.',url:''},{id:'aq-2',title:'The Sources of Belief',summary:'An overview of the foundational sources and principles of Islamic belief.',url:''}]},
- {id:'course-fiqh',title:'Introduction to Islamic Jurisprudence',department:'Fiqh',instructor:'University Faculty',lessons:[{id:'fi-1',title:'Understanding Fiqh',summary:'An introduction to Islamic jurisprudence, its scope, and its terminology.',url:''},{id:'fi-2',title:'Principles of Worship',summary:'An introductory lesson on worship and its place in Islamic practice.',url:''}]},
- {id:'course-hadith',title:'Hadith Studies',department:'Hadith',instructor:'University Faculty',lessons:[{id:'ha-1',title:'Introduction to Hadith Sciences',summary:'An overview of Hadith terminology and the importance of Prophetic traditions.',url:''}]},
- {id:'course-tafsir',title:'Quranic Tafsir',department:'Tafsir',instructor:'University Faculty',lessons:[{id:'ta-1',title:'Introduction to Tafsir',summary:'An introduction to Quranic interpretation and its major approaches.',url:''}]},
- {id:'course-arabic',title:'Arabic Language',department:'Arabic Language',instructor:'University Faculty',lessons:[{id:'ar-1',title:'Arabic Grammar Essentials',summary:'A foundational overview of Arabic grammar and sentence structure.',url:''}]},
- {id:'course-seerah',title:'Prophetic Seerah',department:'Seerah',instructor:'University Faculty',lessons:[{id:'se-1',title:'Introduction to the Prophetic Biography',summary:'An introductory lesson on studying the life of Prophet Muhammad ﷺ.',url:''}]}
+/* لإضافة درس: أضفه داخل lessons الخاصة بالمادة هكذا:
+   { title:'الدرس الأول', type:'audio', url:'audio/fiqh/01.mp3' }
+   type: audio | video | pdf | link */
+const SUBJECTS = [
+  { id:'aqeedah',  title:'مادة العقيدة',        sub:'من علوم العقيدة',   img:'images/aqeedah.jpg',    lessons:[] },
+  { id:'asma',     title:'الأسماء والصفات',     sub:'من علوم العقيدة',   img:'images/asma-sifat.jpg', lessons:[] },
+  { id:'fiqh',     title:'الفقه',               sub:'من العلوم الشرعية', img:'images/fiqh.jpg',       lessons:[] },
+  { id:'tadabbur', title:'تدبّر القرآن',        sub:'على الإجمال',       img:'images/tadabbur.jpg',   lessons:[] },
+  { id:'takhliyah',title:'التخلية قبل التحلية', sub:'سلسلة تربوية',      img:'images/takhliyah.jpg',  lessons:[] }
 ];
-let courses=loadCourses(), favorites=loadSet('wuis_favorites'), completed=loadSet('wuis_completed'), notes=loadObj('wuis_notes');
-let selectedDepartment='All', currentCourseId=null,currentLessonId=null,playing=false,simSeconds=0,simTimer=null;
-function loadCourses(){try{let x=JSON.parse(localStorage.getItem(STORAGE_KEY));return Array.isArray(x)&&x.length?x:structuredClone(SAMPLE)}catch(e){return structuredClone(SAMPLE)}}
-function saveCourses(){localStorage.setItem(STORAGE_KEY,JSON.stringify(courses))}
-function loadSet(k){try{return new Set(JSON.parse(localStorage.getItem(k)||'[]'))}catch(e){return new Set()}}
-function saveSet(k,s){localStorage.setItem(k,JSON.stringify([...s]))}
-function loadObj(k){try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return {}}}
-function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function allLessons(){return courses.flatMap(c=>c.lessons.map(l=>({...l,courseId:c.id,courseTitle:c.title,department:c.department,instructor:c.instructor})))}
-function switchView(v){document.querySelectorAll('.view-section').forEach(x=>x.classList.add('hidden'));document.getElementById('view-'+v)?.classList.remove('hidden');document.querySelectorAll('.nav-btn').forEach(b=>{b.classList.remove('bg-amber-600','text-white');b.classList.add('text-emerald-100')});let n=document.getElementById('nav-'+v);if(n){n.classList.add('bg-amber-600','text-white');n.classList.remove('text-emerald-100')}document.querySelectorAll('.mobile-nav-btn').forEach(b=>{b.classList.toggle('text-amber-300',b.dataset.view===v);b.classList.toggle('font-bold',b.dataset.view===v);b.classList.toggle('text-emerald-200',b.dataset.view!==v)});if(v==='courses')renderCoursesCatalog();if(v==='favorites')renderFavorites();if(v==='dashboard')renderDashboard();if(v==='player'&&currentLessonId)renderPlayer();window.scrollTo({top:0,behavior:'smooth'});icons()}
-function courseCard(c){let total=c.lessons.length,done=c.lessons.filter(l=>completed.has(l.id)).length;return `<article class="bg-white rounded-2xl border shadow-sm overflow-hidden hover:shadow-md transition"><div class="h-2 bg-gradient-to-r from-amber-500 to-emerald-600"></div><div class="p-5 space-y-3"><span class="inline-block text-xs font-bold px-2.5 py-1 bg-emerald-50 text-emeraldDeep rounded-lg">${esc(c.department)}</span><h3 class="text-lg font-bold text-emeraldDeep">${esc(c.title)}</h3><p class="text-sm text-slate-500">Instructor: ${esc(c.instructor||'Faculty')}</p><p class="text-xs text-slate-500">${total} lessons · ${done} completed</p><div class="bg-slate-100 h-1.5 rounded-full"><div class="bg-amber-500 h-full rounded-full" style="width:${total?done/total*100:0}%"></div></div><button onclick="openCourse('${c.id}')" class="w-full bg-emeraldDeep hover:bg-emerald-800 text-white rounded-xl p-2.5 text-sm font-bold">Open Course</button></div></article>`}
-function renderDashboard(){let lessons=allLessons(),done=lessons.filter(l=>completed.has(l.id)).length;document.getElementById('stat-total-courses').textContent=courses.length;document.getElementById('stat-total-lessons').textContent=lessons.length;document.getElementById('stat-completed-lessons').textContent=done;document.getElementById('stat-progress-percent').textContent=(lessons.length?Math.round(done/lessons.length*100):0)+'%';let depts=[...new Set(courses.map(c=>c.department))];document.getElementById('departments-grid').innerHTML=depts.map(d=>`<button onclick="filterDepartment('${esc(d)}')" class="bg-white border rounded-xl p-4 text-sm font-bold text-emeraldDeep hover:border-amber-500 hover:shadow">${esc(d)}</button>`).join('');document.getElementById('dashboard-courses-grid').innerHTML=courses.slice(0,3).map(courseCard).join('');updateFavCount();icons()}
-function filterDepartment(d){selectedDepartment=d;switchView('courses')}
-function renderCoursesCatalog(){let q=(document.getElementById('course-search-input')?.value||'').toLowerCase();let depts=['All',...new Set(courses.map(c=>c.department))];document.getElementById('category-filters').innerHTML=depts.map(d=>`<button onclick="selectedDepartment='${esc(d)}';renderCoursesCatalog()" class="px-3 py-1.5 rounded-full text-sm font-semibold border ${selectedDepartment===d?'bg-emeraldDeep text-white':'bg-white text-slate-600'}">${esc(d)}</button>`).join('');let filtered=courses.filter(c=>(selectedDepartment==='All'||c.department===selectedDepartment)&&(`${c.title} ${c.department} ${c.instructor}`.toLowerCase().includes(q)));document.getElementById('catalog-courses-grid').innerHTML=filtered.length?filtered.map(courseCard).join(''):'<div class="col-span-full bg-white border rounded-xl p-8 text-center text-slate-500">No courses found.</div>';icons()}
-function openCourse(id){let c=courses.find(x=>x.id===id);if(!c||!c.lessons.length)return alert('This course has no lessons yet. Add a lesson using the button above.');currentCourseId=id;currentLessonId=c.lessons[0].id;switchView('player')}
-function renderPlayer(){let lesson=allLessons().find(l=>l.id===currentLessonId);if(!lesson)return;let c=courses.find(x=>x.id===lesson.courseId);currentCourseId=c.id;document.getElementById('player-course-title').textContent=c.title;document.getElementById('player-department-badge').textContent=c.department;document.getElementById('player-lesson-number').textContent='Lesson '+(c.lessons.findIndex(l=>l.id===lesson.id)+1);document.getElementById('player-lesson-title').textContent=lesson.title;document.getElementById('player-instructor-name').textContent=lesson.instructor||c.instructor||'University Faculty';document.getElementById('player-lesson-summary').textContent=lesson.summary||'No lesson summary provided.';document.getElementById('student-lesson-notes').value=notes[lesson.id]||'';document.getElementById('btn-mark-complete').textContent=completed.has(lesson.id)?'✓ Completed — Undo':'Mark Complete';document.getElementById('btn-toggle-fav').textContent=favorites.has(lesson.id)?'★ Saved Favorite':'☆ Save Favorite';let idx=c.lessons.findIndex(l=>l.id===lesson.id);document.getElementById('course-playlist-items').innerHTML=c.lessons.map((l,i)=>`<button onclick="selectLesson('${l.id}')" class="w-full text-left p-3 hover:bg-emerald-50 ${l.id===lesson.id?'bg-amber-50':''}"><div class="text-xs text-slate-400">Lesson ${i+1}${completed.has(l.id)?' · ✓':''}</div><div class="font-semibold text-sm text-emeraldDeep">${esc(l.title)}</div></button>`).join('');let done=c.lessons.filter(l=>completed.has(l.id)).length;document.getElementById('playlist-progress-text').textContent=`${done}/${c.lessons.length}`;document.getElementById('playlist-progress-bar').style.width=(c.lessons.length?done/c.lessons.length*100:0)+'%';resetSimulation();icons()}
-function selectLesson(id){currentLessonId=id;renderPlayer()}
-function lessonStep(dir){let c=courses.find(x=>x.id===currentCourseId);if(!c)return;let i=c.lessons.findIndex(l=>l.id===currentLessonId);let next=i+dir;if(next>=0&&next<c.lessons.length){currentLessonId=c.lessons[next].id;renderPlayer()}}
-function prevLesson(){lessonStep(-1)}function nextLesson(){lessonStep(1)}
-function toggleCompleteCurrentLesson(){if(completed.has(currentLessonId))completed.delete(currentLessonId);else completed.add(currentLessonId);saveSet('wuis_completed',completed);renderPlayer();renderDashboard()}
-function toggleFavoriteCurrentLesson(){if(favorites.has(currentLessonId))favorites.delete(currentLessonId);else favorites.add(currentLessonId);saveSet('wuis_favorites',favorites);renderPlayer();updateFavCount()}
-function updateFavCount(){document.getElementById('fav-count-badge').textContent=favorites.size}
-function renderFavorites(){let items=allLessons().filter(l=>favorites.has(l.id));document.getElementById('favorites-list-grid').innerHTML=items.length?items.map(l=>`<article class="bg-white border rounded-2xl p-5 space-y-3"><span class="text-xs bg-amber-100 text-amber-800 rounded px-2 py-1">${esc(l.department)}</span><h3 class="font-bold text-emeraldDeep">${esc(l.title)}</h3><p class="text-sm text-slate-500">${esc(l.courseTitle)}</p><button onclick="currentCourseId='${l.courseId}';currentLessonId='${l.id}';switchView('player')" class="bg-emeraldDeep text-white rounded-xl p-2 w-full">Open Lesson</button></article>`).join(''):'<div class="col-span-full bg-white border rounded-xl p-8 text-center text-slate-500">No favorites saved yet.</div>';icons()}
-function resumeLastLesson(){let id=localStorage.getItem('wuis_last_lesson');if(id&&allLessons().some(l=>l.id===id)){currentLessonId=id;currentCourseId=allLessons().find(l=>l.id===id).courseId;switchView('player')}else if(allLessons().length){currentLessonId=allLessons()[0].id;currentCourseId=allLessons()[0].courseId;switchView('player')}else switchView('courses')}
-function saveCurrentNote(){if(!currentLessonId)return;notes[currentLessonId]=document.getElementById('student-lesson-notes').value;localStorage.setItem('wuis_notes',JSON.stringify(notes));document.getElementById('note-save-status').textContent='Saved locally';localStorage.setItem('wuis_last_lesson',currentLessonId)}
-function downloadLessonSummary(){let l=allLessons().find(x=>x.id===currentLessonId);if(!l)return;let text=`${l.title}\nCourse: ${l.courseTitle}\nInstructor: ${l.instructor||''}\n\nSummary:\n${l.summary||''}\n\nStudent Notes:\${notes[l.id]||''}`;let blob=new Blob([text],{type:'text/plain;charset=utf-8'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(l.title.replace(/[^\w\-]+/g,'_')||'lesson')+'.txt';a.click();URL.revokeObjectURL(a.href)}
-let duration=45*60;
-function resetSimulation(){playing=false;simSeconds=0;clearInterval(simTimer);document.getElementById('player-current-time').textContent='00:00';document.getElementById('player-duration').textContent=formatTime(duration);document.getElementById('player-progress-bar').style.width='0%';document.getElementById('play-pause-btn').textContent='▶'}
-function formatTime(s){let m=Math.floor(s/60),sec=s%60;return String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0')}
-function togglePlaySimulation(){if(playing){clearInterval(simTimer);playing=false;document.getElementById('play-pause-btn').textContent='▶'}else{playing=true;document.getElementById('play-pause-btn').textContent='Ⅱ';simTimer=setInterval(()=>{simSeconds++;if(simSeconds>=duration){simSeconds=duration;clearInterval(simTimer);playing=false;document.getElementById('play-pause-btn').textContent='▶'}document.getElementById('player-current-time').textContent=formatTime(simSeconds);document.getElementById('player-progress-bar').style.width=(simSeconds/duration*100)+'%'},1000)}}
-function seekSim(e){let r=e.currentTarget.getBoundingClientRect();simSeconds=Math.max(0,Math.min(duration,Math.round((e.clientX-r.left)/r.width*duration)));document.getElementById('player-current-time').textContent=formatTime(simSeconds);document.getElementById('player-progress-bar').style.width=(simSeconds/duration*100)+'%'}
-function openAddModal(){document.getElementById('add-modal').classList.remove('hidden');document.getElementById('add-modal').classList.add('flex')}
-function closeAddModal(){document.getElementById('add-modal').classList.add('hidden');document.getElementById('add-modal').classList.remove('flex')}
-document.getElementById('add-form').addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target),courseTitle=f.get('course').trim(),department=f.get('department').trim(),instructor=f.get('instructor').trim(),lessonTitle=f.get('lesson').trim(),summary=f.get('summary').trim(),url=f.get('url').trim();let c=courses.find(x=>x.title.toLowerCase()===courseTitle.toLowerCase());if(!c){c={id:'c-'+Date.now(),title:courseTitle,department,instructor,lessons:[]};courses.unshift(c)}c.instructor=instructor||c.instructor;c.department=department;let l={id:'l-'+Date.now(),title:lessonTitle,summary,url,instructor};c.lessons.push(l);saveCourses();e.target.reset();closeAddModal();renderDashboard();renderCoursesCatalog();alert('Course and lesson added successfully!')});
-function icons(){if(window.lucide)lucide.createIcons()}
-renderDashboard();renderCoursesCatalog();icons();
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const arNum = n => String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+
+function renderGrid(){
+  $('subjects-grid').innerHTML = SUBJECTS.map(s=>`
+    <a class="subj" href="#${s.id}" aria-label="${esc(s.title)}" onclick="openSubject('${s.id}');return false">
+      <img src="${s.img}" alt="${esc(s.title)}" loading="lazy">
+      ${s.lessons.length ? '' : '<span class="soon">قريباً</span>'}
+    </a>`).join('');
+}
+
+function lessonHTML(l,i){
+  let media='';
+  if(l.type==='audio') media=`<div class="media"><audio controls preload="none" src="${esc(l.url)}"></audio></div>`;
+  else if(l.type==='video') media=`<div class="media"><video controls preload="none" src="${esc(l.url)}"></video></div>`;
+  const link = (l.type==='pdf'||l.type==='link') ? `<a class="dl" href="${esc(l.url)}" target="_blank" rel="noopener">${l.type==='pdf'?'فتح الملف':'فتح الرابط'}</a>` : '';
+  return `<div class="lesson"><div class="n">${arNum(i+1)}</div><div class="t">${esc(l.title)}</div>${link}${media}</div>`;
+}
+
+function openSubject(id){
+  const s = SUBJECTS.find(x=>x.id===id); if(!s) return goHome();
+  $('home-view').style.display='none'; $('subject-view').style.display='block';
+  $('sv-crumb').textContent=s.title; $('sv-title').textContent=s.title; $('sv-sub').textContent=s.sub;
+  $('sv-img').src=s.img; $('sv-img').alt=s.title;
+  $('sv-count').textContent = s.lessons.length ? arNum(s.lessons.length)+' درس' : 'لا توجد دروس بعد';
+  $('lessons').innerHTML = s.lessons.length ? s.lessons.map(lessonHTML).join('')
+    : `<div class="empty"><b>سيتم رفع دروس هذه المادة قريباً</b>تابعونا، يتم تجهيز المحاضرات وأرشفتها.</div>`;
+  history.replaceState(null,'','#'+id); window.scrollTo(0,0);
+}
+
+function goHome(target){
+  $('subject-view').style.display='none'; $('home-view').style.display='block';
+  history.replaceState(null,'', target?'#'+target:location.pathname);
+  if(target) setTimeout(()=>$(target)?.scrollIntoView(),30); else window.scrollTo(0,0);
+}
+
+renderGrid();
+const h = location.hash.slice(1);
+if(SUBJECTS.some(s=>s.id===h)) openSubject(h);
 </script>
 </body>
 </html>
